@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AIOS Learning Roadmap</title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#05080f;color:#cdd9e5;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;line-height:1.6;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#1e3a5c}
+
+.header{
+  padding:40px;background:#070d1a;border-bottom:1px solid #0e2040
+}
+h1{font-family:'Syne';font-size:32px;font-weight:800;color:#fff}
+
+.tabs{
+  display:flex;border-bottom:1px solid #0e2040;background:#070d1a
+}
+.tab-btn{
+  padding:14px 22px;border:none;background:transparent;
+  color:#3a5a7a;cursor:pointer;font-size:12px
+}
+.tab-btn.active{color:#4a9eff;border-bottom:2px solid #4a9eff}
+
+.content{padding:30px;max-width:1100px;margin:auto}
+
+.card{
+  border:1px solid #0e2040;border-radius:10px;
+  padding:16px;background:rgba(255,255,255,0.02);
+  margin-bottom:14px;cursor:pointer
+}
+.card:hover{border-color:#4a9eff}
+
+.hidden{display:none}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>AIOS — Complete Learning Requirements</h1>
+<p>Everything needed to build an AI-native OS from scratch.</p>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+<button class="tab-btn" onclick="showTab('languages')">Languages</button>
+<button class="tab-btn" onclick="showTab('concepts')">Concepts</button>
+<button class="tab-btn" onclick="showTab('phases')">Study Plan</button>
+<button class="tab-btn" onclick="showTab('time')">Time</button>
+</div>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+
+<div id="overview" class="tab">
+
+<div class="card">
+<strong>Key Insight:</strong><br>
+Rust is the only language required at expert level. Focus mainly on Rust + OS fundamentals.
+</div>
+
+<div class="card">
+Click other tabs to explore full roadmap.
+</div>
+
+</div>
+
+<!-- LANGUAGES -->
+
+<div id="languages" class="tab hidden">
+
+<div class="card" onclick="toggle('rust')">
+<strong>🦀 Rust — MASTER LEVEL</strong>
+<div id="rust" class="hidden">
+<p>Main language for kernel, drivers, and OS components.</p>
+</div>
+</div>
+
+<div class="card" onclick="toggle('asm')">
+<strong>⚙️ x86-64 Assembly</strong>
+<div id="asm" class="hidden">
+<p>Used for context switching, boot code, and CPU control.</p>
+</div>
+</div>
+
+<div class="card" onclick="toggle('c')">
+<strong>📘 C (Reading only)</strong>
+<div id="c" class="hidden">
+<p>Needed for reading hardware specs and UEFI docs.</p>
+</div>
+</div>
+
+<div class="card" onclick="toggle('python')">
+<strong>🐍 Python</strong>
+<div id="python" class="hidden">
+<p>Used for build scripts and automation.</p>
+</div>
+</div>
+
+</div>
+
+<!-- CONCEPTS -->
+
+<div id="concepts" class="tab hidden">
+
+<div class="card">
+<strong>🏗 Computer Architecture</strong>
+<p>Page tables, CPU rings, interrupts, caches.</p>
+</div>
+
+<div class="card">
+<strong>💻 OS Theory</strong>
+<p>Scheduling, memory management, IPC.</p>
+</div>
+
+<div class="card">
+<strong>🌳 Data Structures</strong>
+<p>Buddy allocators, B-trees, ring buffers.</p>
+</div>
+
+</div>
+
+<!-- PHASES -->
+
+<div id="phases" class="tab hidden">
+
+<div class="card">
+<strong>Phase 1 — Rust Fundamentals</strong>
+<p>Learn ownership, traits, unsafe Rust.</p>
+</div>
+
+<div class="card">
+<strong>Phase 2 — Computer Systems</strong>
+<p>Assembly, memory layout, boot process.</p>
+</div>
+
+<div class="card">
+<strong>Phase 3 — Kernel Core</strong>
+<p>Memory manager, scheduler, IPC.</p>
+</div>
+
+</div>
+
+<!-- TIME -->
+
+<div id="time" class="tab hidden">
+
+<div class="card">
+<strong>Beginner:</strong> 3-4 years<br>
+<strong>With programming background:</strong> 1-2 years<br>
+<strong>Professional systems dev:</strong> 6-10 months
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showTab(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+function toggle(id){
+  document.getElementById(id).classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>
